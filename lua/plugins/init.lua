@@ -32,4 +32,20 @@ return {
       return require "configs.nvimtree"
     end,
   },
+  {
+    "nvim-telescope/telescope.nvim",
+    opts = function(_, opts)
+      local actions = require "telescope.actions"
+      local m = opts.defaults.mappings
+      m.i = m.i or {}
+      m.n = m.n or {}
+      m.i["<C-j>"] = actions.move_selection_next
+      m.i["<C-k>"] = actions.move_selection_previous
+      m.i["<C-n>"] = false
+      m.i["<C-p>"] = false
+      m.n["<C-j>"] = actions.move_selection_next
+      m.n["<C-k>"] = actions.move_selection_previous
+      return opts
+    end,
+  },
 }
